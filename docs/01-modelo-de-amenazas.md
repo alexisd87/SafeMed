@@ -38,6 +38,23 @@ SafeMed está dirigido a tres tipos de usuarios, diferenciados según sus funcio
 
 **Datos que maneja:** cuentas (nombre, correo, hash Argon2id de la contraseña, rol), citas (fecha, médico, motivo, estado), notas clínicas y bitácora de auditoría (usuario, acción, objetivo, IP, fecha).
 
+## Activos y criticidad
+
+| Activo | Tipo | Criticidad | Por qué |
+| --- | --- | --- | --- |
+| Notas clínicas | Datos | Alta | Información de salud: su fuga o alteración tiene el mayor impacto |
+| Hashes de contraseñas | Credenciales | Alta | Su robo permite ataques offline contra las cuentas |
+| SECRET_KEY de Flask | Secreto | Alta | Permite falsificar cookies de sesión de cualquier usuario |
+| DATABASE_URL | Secreto | Alta | Acceso directo a todos los datos |
+| Base de datos PostgreSQL | Componente | Alta | Almacena todos los datos |
+| Token de deploy de Render y SONAR_TOKEN | Secretos de CI | Alta | Permiten desplegar código o alterar el análisis |
+| Citas | Datos | Media | Revelan con qué médico y por qué consulta una persona |
+| Cookie de sesión | Credencial temporal | Media | Su robo permite suplantar al usuario por 30 minutos |
+| Bitácora de auditoría y logs | Datos | Media | Evidencia para investigar incidentes y evitar repudio |
+| Imagen del contenedor en GHCR | Componente | Media | Si se altera, se ejecuta código no revisado |
+| Cuentas de GitHub del equipo | Identidades | Alta | Controlan el código y el pipeline |
+
+
 **Arquitectura:** Python 3.12 + Flask 3, Flask-SQLAlchemy (ORM) sobre PostgreSQL en Render, Flask-Login (sesión), Flask-WTF (CSRF y validación), Flask-Limiter (límite de intentos), Flask-Talisman (HTTPS y cabeceras), gunicorn en un contenedor sin root publicado en GHCR y desplegado en Render por el pipeline de GitHub Actions.
 
 
