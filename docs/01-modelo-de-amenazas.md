@@ -18,6 +18,16 @@ SafeMed es una aplicación web diseñada para gestionar citas médicas de manera
 | Tecnologías | Python 3.12, Flask 3, SQLAlchemy, Argon2id, Docker, GitHub Actions, SonarQube Cloud, GHCR, Render |
 | Alcance inicial | Registro e inicio de sesión, gestión de citas por el paciente, agenda y notas del médico, gestión de personal y bitácora de auditoría del administrador |
 
+### Tipos de usuarios
+
+SafeMed está dirigido a tres tipos de usuarios, diferenciados según sus funciones y responsabilidades dentro del sistema:
+
+- **Paciente:** Persona que utiliza la plataforma para solicitar, consultar y cancelar sus propias citas médicas.
+
+- **Médico:** Profesional de la salud encargado de consultar su agenda de citas y registrar las notas clínicas correspondientes a sus consultas.
+
+- **Administrador:** Personal responsable de gestionar las cuentas de usuarios, administrar el acceso al sistema y supervisar la bitácora de auditoría.
+
 ### Roles
 
 | Rol | Puede | No puede |
