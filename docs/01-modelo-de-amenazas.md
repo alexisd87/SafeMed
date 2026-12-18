@@ -79,5 +79,3 @@ SafeMed está dirigido a tres tipos de usuarios, diferenciados según sus funcio
 | E1 | Elevation of privilege | Acceso a funciones de otro rol | Un paciente abre /admin/usuarios | Crítico: control de cuentas | Media | Decorador role_required en el servidor (security.py) |
 | E2 | Elevation of privilege | Asignación masiva del rol | Se agrega role=admin al formulario de registro | Crítico: cuenta de administrador | Media | El servidor asigna "patient"; el formulario no tiene rol (forms.py, auth/routes.py) |
 | E3 | Elevation of privilege | Dependencia vulnerable | Una librería con CVE permite ejecutar código | Crítico: control del servidor | Media | pip-audit, Dependabot, Trivy, versiones fijadas (pipeline.yml) |
-
-Cada categoría STRIDE tiene al menos dos amenazas, 16 en total. Las mitigaciones de esta tabla son la lista de tareas que se implementó en el Check 3.
