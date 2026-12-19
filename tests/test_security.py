@@ -1,6 +1,8 @@
 from app.extensions import db
 from app.models import Appointment, User
 from conftest import csrf_from, login
+import pytest
+from app import create_app
 
 
 def test_password_stored_with_argon2id(app):
@@ -101,3 +103,70 @@ def test_xss_is_escaped_in_notes(client):
     client.post("/medico/citas/1", data={"content": "<script>alert(1)</script>", "csrf_token": token})
     body = client.get("/medico/citas/1").get_data(as_text=True)
     assert "<script>alert(1)</script>" not in body and "&lt;script&gt;" in body
+
+
+def test_session_cleared_on_login(client):
+    with client.session_transaction() as session:
+        session["old_session"] = "test"
+
+    resp = login(client, "p1@safemed.example.com")
+    assert resp.status_code == 302
+
+    with client.session_transaction() as session:
+        assert "old_session" not in session
+        assert "_user_id" in session
+
+
+def test_invalid_registration_rejected(client, app):
+    page = client.get("/register").get_data(as_text=True)
+
+    client.post("/register", data={
+        "full_name": "Paciente Prueba",
+        "email": "invalido@safemed.example.com",
+        "password": "123",
+        "confirm": "123",
+        "csrf_token": csrf_from(page)
+    })
+
+    with app.app_context():
+        user = db.session.execute(
+            db.select(User).filter_by(
+                email="invalido@safemed.example.com"
+            )
+        ).scalar_one_or_none()
+
+        assert user is None
+
+
+def test_sql_injection_rejected(client):
+    resp = login(
+        client,
+        "p1@safemed.example.com' OR '1'='1",
+        "Incorrecta123"
+    )
+
+    assert resp.status_code == 200
+
+    with client.session_transaction() as session:
+        assert "_user_id" not in session
+
+
+def test_missing_secret_key_rejected():
+    class MissingSecretConfig:
+        TESTING = False
+        SECRET_KEY = None
+        SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+
+    with pytest.raises(RuntimeError, match="SECRET_KEY"):
+        create_app(MissingSecretConfig)
+
+
+def test_missing_secret_key_rejected():
+    class MissingSecretConfig:
+        TESTING = False
+        SECRET_KEY = None
+        SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+
+    with pytest.raises(RuntimeError, match="SECRET_KEY"):
+        create_app(MissingSecretConfig)
+
