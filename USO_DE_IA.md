@@ -4,8 +4,8 @@
 
 ## Herramientas usadas
 
-| Herramienta | Versión o plan | Quién la usó |
-| --- | --- | --- |
+| Herramienta | Versión o plan |
+| --- | --- | 
 | Claude | Pro |
 | ChatGPT | Pro |
 | Claude | Gratis | 
