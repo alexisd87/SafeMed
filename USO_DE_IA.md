@@ -6,8 +6,10 @@
 
 | Herramienta | Versión o plan | Quién la usó |
 | --- | --- | --- |
-| Claude (Anthropic) | [plan] | aogreid1687 |
-| [herramienta que usaron, si aplica] | [plan] | [alexisd87 / kathyusca-appseg / mafer007] |
+| Claude | Pro | aogreid1687 |
+| ChatGPT | Pro | mafer007 |
+| Claude | Gratis | alexisd87 / kathyusca-appseg / mafer007 |
+| Geminis | Gratis | kathyusca-appseg |
 
 ## Para qué tareas
 
