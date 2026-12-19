@@ -30,7 +30,7 @@ Cada requisito del Check 3 se cumple con un control en el código, enlazado a la
 
 | Control | Amenaza (Check 1) | Código |
 | --- | --- | --- |
-| Cabeceras de seguridad (HSTS, CSP, X-Frame-Options DENY) y HTTPS obligatorio | I2, S2 | [app/__init__.py#L35-L43](https://github.com/alexisd87/SafeMed/blob/COMMIT/app/__init__.py#L35-L43) |
+| Cabeceras de seguridad (HSTS, CSP, X-Frame-Options DENY) y HTTPS obligatorio | I2, S2 | [app/__init__.py#L35-L43](https://github.com/alexisd87/SafeMed/blob/975bd40c8ee6c6bfd9656347aa12ce5345d21888/app/__init__.py#L35-L44) |
 | Bitácora de auditoría (no repudio) | R1 | [app/models.py#L52-L59](https://github.com/alexisd87/SafeMed/blob/COMMIT/app/models.py#L52-L59) · [app/security.py#L44-L47](https://github.com/alexisd87/SafeMed/blob/COMMIT/app/security.py#L44-L47) |
 | Registro de eventos de seguridad sin datos sensibles | — | [app/logging_conf.py](https://github.com/alexisd87/SafeMed/blob/COMMIT/app/logging_conf.py) |
 
