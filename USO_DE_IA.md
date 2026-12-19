@@ -35,7 +35,7 @@
 | gunicorn con 2 workers y limitador en memoria: cada proceso contaba por separado y se permitían más de 5 intentos | El límite de fuerza bruta no se cumplía | 1 worker con 4 hilos (y Redis como mejora futura) |
 | Cookie `Secure` fija: en local por HTTP la sesión no funcionaba y el CSRF fallaba | Tentación de apagar CSRF | `SESSION_COOKIE_SECURE` sigue a `FORCE_HTTPS` (siempre true en Render) |
 | Las etiquetas anotadas de Git dan el SHA del tag y no del commit | Fijación incorrecta de Actions | Se usó el SHA "peeled" (`^{}`) de cada etiqueta |
-| [agreguen aquí sus propias correcciones] | | |
+
 
 ## Reglas que seguimos
 
