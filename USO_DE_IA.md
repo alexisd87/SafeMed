@@ -23,18 +23,6 @@
 
 1. «Implementa el inicio de sesión en Flask con contraseñas en Argon2id usando argon2-cffi, cookie de sesión HttpOnly, Secure y SameSite=Lax, límite de 5 intentos por minuto con Flask-Limiter y mensajes de error que no revelen si el usuario existe.»
 2. «Escribe una ruta Flask que muestre una cita médica solo si pertenece al usuario autenticado; si no, responde 404. Usa SQLAlchemy 2.x, sin SQL armado con texto, y agrega una prueba pytest que intente el IDOR cambiando el id.»
-3. «Escribe un workflow de GitHub Actions con pytest, pip-audit, SonarQube con Quality Gate bloqueante, Gitleaks, build de Docker sin root, Trivy, SBOM y un job publicar con environment production que despliegue en Render por digest. Fija cada Action por SHA.»
-
-## Qué tuvimos que corregir
-
-| Problema en lo generado | Riesgo | Corrección |
-| --- | --- | --- |
-| Correos de prueba con dominios `.test` y `.local`: el validador `email-validator` los rechaza y las pruebas de login fallaban | Pruebas que no prueban nada | Se cambiaron a `safemed.example.com` (dominio reservado para ejemplos) |
-| Faltaba el paquete `email-validator`, que exige el validador Email de WTForms | Fallo en tiempo de ejecución | Se agregó a requirements.txt tras verificarlo en PyPI |
-| gunicorn con 2 workers y limitador en memoria: cada proceso contaba por separado y se permitían más de 5 intentos | El límite de fuerza bruta no se cumplía | 1 worker con 4 hilos (y Redis como mejora futura) |
-| Cookie `Secure` fija: en local por HTTP la sesión no funcionaba y el CSRF fallaba | Tentación de apagar CSRF | `SESSION_COOKIE_SECURE` sigue a `FORCE_HTTPS` (siempre true en Render) |
-| Las etiquetas anotadas de Git dan el SHA del tag y no del commit | Fijación incorrecta de Actions | Se usó el SHA "peeled" (`^{}`) de cada etiqueta |
-
 
 ## Reglas que seguimos
 
