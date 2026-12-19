@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_field.html" import field %}
+{% block content %}
+<h1>Nueva cita</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.doctor_id) }}
+  {{ field(form.scheduled_for) }}
+  {{ field(form.reason, maxlength=200) }}
+  <button class="btn" type="submit">Guardar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mi agenda</h1>
+<table>
+  <tr><th>Fecha</th><th>Paciente</th><th>Motivo</th><th>Estado</th><th></th></tr>
+  {% for c in citas %}
+  <tr>
+    <td>{{ c.scheduled_for.strftime('%d/%m/%Y %H:%M') }}</td><td>{{ c.patient.full_name }}</td>
+    <td>{{ c.reason }}</td><td>{{ c.status }}</td>
+    <td><a href="{{ url_for('doctor.appointment_notes', cita_id=c.id) }}">Notas</a></td>
+  </tr>
+  {% else %}<tr><td colspan="5">Sin citas asignadas.</td></tr>{% endfor %}
+</table>
+{% endblock %}

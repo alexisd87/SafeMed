@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Error {{ code }}</h1>
+<p>{{ msg }}</p>
+<a class="btn" href="{{ url_for('main.index') }}">Volver al inicio</a>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_field.html" import field %}
+{% block content %}
+<h1>Nuevo usuario del personal</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.full_name) }}
+  {{ field(form.email) }}
+  {{ field(form.role) }}
+  {{ field(form.password, autocomplete="new-password") }}
+  <button class="btn" type="submit">Crear</button>
+</form>
+{% endblock %}

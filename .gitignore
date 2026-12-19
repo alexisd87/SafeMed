@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- SafeMed: secretos y artefactos locales (NUNCA al repositorio) ---
+.env
+.env.*
+!.env.example
+*.db
+instance/
+sbom*.json
