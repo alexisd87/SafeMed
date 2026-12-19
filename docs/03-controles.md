@@ -24,7 +24,7 @@ Cada requisito del Check 3 se cumple con un control en el código, enlazado a la
 | 5c | Mensaje que no revela si el usuario existe | Mismo mensaje y siempre se verifica un hash (también uno ficticio) | [app/auth/routes.py#L22-L35](https://github.com/alexisd87/SafeMed/blob/46db5d86d74d0cdd9993cfb2144595823522768b/app/auth/routes.py#L22-L35) | `test_generic_error_does_not_reveal_user` |
 | 6a | Errores sin detalles internos | Sin modo debug; páginas 400/403/404/429/500 genéricas; el detalle solo va al log | [app/__init__.py#L75-L97](https://github.com/alexisd87/SafeMed/blob/ca6cf7b8784bebdce99b3486daa0c1a3becae693/app/__init__.py#L75-L97) | `test_errors_do_not_leak_details` |
 | 6b | Secretos solo en variables de entorno | `SECRET_KEY` y `DATABASE_URL` se leen del entorno; la app no arranca sin `SECRET_KEY`; `.env` en `.gitignore` | [app/config.py#L17](https://github.com/alexisd87/SafeMed/blob/94e0886090e7a7ca165f438d62fb48e126c24eec/app/config.py#L17) · [app/__init__.py#L22-L23](https://github.com/alexisd87/SafeMed/blob/94e0886090e7a7ca165f438d62fb48e126c24eec/app/__init__.py#L22-L23) · [.gitignore](https://github.com/alexisd87/SafeMed/blob/716545336e53490e2829780ef95e8964201e944b/.gitignore#L1-L231) | — |
-| 7 | USO_DE_IA.md completo (sección C) | Herramientas, tareas, prompts y correcciones | [USO_DE_IA.md](https://github.com/alexisd87/SafeMed/blob/COMMIT/USO_DE_IA.md) | — |
+| 7 | USO_DE_IA.md completo (sección C) | Herramientas, tareas, prompts y correcciones | [USO_DE_IA.md](https://github.com/alexisd87/SafeMed/blob/7f8be4638fa022a738eaec3bb2e44bc4f15ceec3/USO_DE_IA.md?plain=1#L1-L32) | — |
 
 ## Controles adicionales
 
