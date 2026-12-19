@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_field.html" import field %}
+{% block content %}
+<h1>Notas de la cita #{{ cita.id }}</h1>
+<p>{{ cita.patient.full_name }} — {{ cita.scheduled_for.strftime('%d/%m/%Y %H:%M') }} — {{ cita.reason }}</p>
+{% for n in cita.notes %}
+  <div class="flash flash-info">{{ n.content }}<br><small>{{ n.created_at.strftime('%d/%m/%Y %H:%M') }}</small></div>
+{% endfor %}
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.content, maxlength=5000) }}
+  <button class="btn" type="submit">Agregar nota</button>
+</form>
+{% endblock %}

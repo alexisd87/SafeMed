@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bienvenido a SafeMed</h1>
+<p>Gestione sus citas médicas de forma segura. Cada solicitud se verifica: nunca confiamos, siempre verificamos.</p>
+<a class="btn" href="{{ url_for('auth.login') }}">Iniciar sesión</a>
+<a class="btn" href="{{ url_for('auth.register') }}">Crear cuenta de paciente</a>
+{% endblock %}

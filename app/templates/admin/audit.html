@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bitácora de auditoría</h1>
+<table>
+  <tr><th>Fecha (UTC)</th><th>Usuario</th><th>Acción</th><th>Objetivo</th><th>IP</th></tr>
+  {% for e in entries %}
+  <tr><td>{{ e.created_at.strftime('%d/%m/%Y %H:%M:%S') }}</td><td>{{ e.user_id }}</td>
+      <td>{{ e.action }}</td><td>{{ e.target }}</td><td>{{ e.ip }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

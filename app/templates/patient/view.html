@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Cita #{{ cita.id }}</h1>
+<p><strong>Fecha:</strong> {{ cita.scheduled_for.strftime('%d/%m/%Y %H:%M') }}</p>
+<p><strong>Médico:</strong> {{ cita.doctor.full_name }}</p>
+<p><strong>Motivo:</strong> {{ cita.reason }}</p>
+<p><strong>Estado:</strong> {{ cita.status }}</p>
+{% if cita.status == 'programada' %}
+<form method="post" action="{{ url_for('patient.cancel_appointment', cita_id=cita.id) }}">
+  {{ form.hidden_tag() }}
+  <button class="btn btn-danger" type="submit">Cancelar cita</button>
+</form>
+{% endif %}
+{% endblock %}

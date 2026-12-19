@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Usuarios</h1>
+<a class="btn" href="{{ url_for('admin.new_staff') }}">Crear médico o administrador</a>
+<a class="btn" href="{{ url_for('admin.audit_log') }}">Bitácora de auditoría</a>
+<table>
+  <tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Activo</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+    <td>{{ 'Sí' if u.is_active_account else 'No' }}</td>
+    <td>{% if u.id != current_user.id %}
+      <form class="inline" method="post" action="{{ url_for('admin.toggle_user', user_id=u.id) }}">
+        {{ form.hidden_tag() }}<button type="submit">{{ 'Desactivar' if u.is_active_account else 'Activar' }}</button>
+      </form>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
