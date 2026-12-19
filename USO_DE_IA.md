@@ -6,10 +6,10 @@
 
 | Herramienta | Versión o plan | Quién la usó |
 | --- | --- | --- |
-| Claude | Pro | aogreid1687 |
-| ChatGPT | Pro | mafer007 |
-| Claude | Gratis | alexisd87 / kathyusca-appseg / mafer007 |
-| Geminis | Gratis | kathyusca-appseg |
+| Claude | Pro |
+| ChatGPT | Pro |
+| Claude | Gratis | 
+| Geminis | Gratis |
 
 ## Para qué tareas
 
@@ -17,7 +17,6 @@
 | --- | --- | --- | --- |
 | Borrador del modelo de amenazas y matriz STRIDE | Claude | Lista inicial de amenazas | Revisada y ajustada por el equipo contra el DFD |
 | Esqueleto de la app Flask y controles de seguridad | Claude | Código base de rutas, formularios y configuración | Lectura línea por línea en el Codespace y 16 pruebas pytest en verde |
-| Pipeline de GitHub Actions | Claude | pipeline.yml y monitoreo.yml | SHAs de Actions comprobados con `git ls-remote` (se valida en el Check 5) |
 | Pruebas automatizadas | Claude | tests/test_security.py | Ejecución en el Codespace (16 passed) y prueba de control: al quitar el filtro por propietario, la prueba de IDOR falla |
 
 ## Prompts representativos
