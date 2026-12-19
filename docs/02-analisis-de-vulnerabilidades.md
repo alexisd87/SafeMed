@@ -31,7 +31,6 @@ Los hallazgos describen lo que pasaría **sin** el control correspondiente. Fuer
 | H7 | XSS almacenado en notas clínicas | A05 | CWE-79 | AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N | 5.4 Media | 7 |
 | H8 | Errores con trazas internas | A10 | CWE-209 | AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N | 5.3 Media | 8 |
 
-Vectores verificables en la calculadora oficial: https://www.first.org/cvss/calculator/3.1
 
 ## Priorización
 
