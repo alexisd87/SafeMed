@@ -29,7 +29,7 @@ jobs:
       - name: Ejecutar pruebas y generar cobertura
         run: python -m pytest --cov=app --cov-report=xml
       
-      - uses: SonarSource/sonarqube-scan-action@v5 
+      - uses: SonarSource/sonarqube-scan-action@v9 
         env: 
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} 
           SONAR_HOST_URL: https://sonarcloud.io 
