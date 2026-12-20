@@ -9,13 +9,13 @@ from ..security import DUMMY_HASH, audit, hash_password, verify_password
 from . import bp
 
 GENERIC_ERROR = "Credenciales inválidas."
-
+MAIN_DASHBOARD = "main.dashboard"
 
 @bp.route("/login", methods=["GET", "POST"])
 @limiter.limit("5 per minute", methods=["POST"])  # amenaza S1: fuerza bruta
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for("main.dashboard"))
+        return redirect(url_for(MAIN_DASHBOARD))
     form = LoginForm()
     if form.validate_on_submit():
         email = form.email.data.strip().lower()
@@ -29,7 +29,7 @@ def login():
             log_event("login_ok", user_id=user.id, ip=request.remote_addr)
             audit("login", f"user:{user.id}")
             db.session.commit()
-            return redirect(url_for("main.dashboard"))
+            return redirect(url_for(MAIN_DASHBOARD))
         log_event("login_fail", 30, ip=request.remote_addr)
         flash(GENERIC_ERROR, "error")
     return render_template("auth/login.html", form=form)
@@ -39,7 +39,7 @@ def login():
 @limiter.limit("10 per hour", methods=["POST"])
 def register():
     if current_user.is_authenticated:
-        return redirect(url_for("main.dashboard"))
+        return redirect(url_for(MAIN_DASHBOARD))
     form = RegisterForm()
     if form.validate_on_submit():
         email = form.email.data.strip().lower()
