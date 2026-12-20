@@ -43,7 +43,7 @@ class Config:
 
 class TestConfig(Config):
     TESTING = True
-    SECRET_KEY = "clave-solo-para-pruebas"  # NOSONAR: valor de prueba, no es un secreto real
+    SECRET_KEY = os.urandom(32).hex()  # Clave exclusiva para pruebas
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     FORCE_HTTPS = False
     SESSION_COOKIE_SECURE = False
