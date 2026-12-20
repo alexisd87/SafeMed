@@ -22,7 +22,7 @@ def create_app(config_class=Config):
     if not app.config.get("SECRET_KEY"):
         raise RuntimeError("Falta la variable de entorno SECRET_KEY")
 
-    # Render y Codespaces están detrás de un proxy: IP real, esquema https y host público
+    
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     db.init_app(app)
