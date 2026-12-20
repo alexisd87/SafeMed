@@ -98,7 +98,3 @@ def register_error_handlers(app):
     def server_error(e):
         app.logger.exception("error_500")  # el detalle va al log, nunca al usuario
         return render_template(ERROR_TEMPLATE, code=500, msg="Ocurrió un error interno."), 500
-        
-    # Prueba temporal de detección SAST
-    def prueba_sast():
-    return eval(request.args.get("x"))
