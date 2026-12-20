@@ -86,7 +86,7 @@ def register_error_handlers(app):
 
     @app.errorhandler(404)
     def not_found(e):
-        return rrender_template(ERROR_TEMPLATE, code=404, msg="Página no encontrada."), 404
+        return render_template(ERROR_TEMPLATE, code=404, msg="Página no encontrada."), 404
 
     @app.errorhandler(429)
     def too_many(e):
