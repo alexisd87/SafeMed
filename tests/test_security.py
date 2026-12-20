@@ -15,7 +15,8 @@ def test_login_ok_and_session_cookie_flags(client):
     resp = login(client, "p1@safemed.example.com")
     assert resp.status_code == 302
     cookie = resp.headers.get("Set-Cookie", "")
-    assert "HttpOnly" in cookie and "SameSite=Lax" in cookie
+    assert "HttpOnly" in cookie
+    assert "SameSite=Lax" in cookie
 
 
 def test_generic_error_does_not_reveal_user(client):
