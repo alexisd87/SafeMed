@@ -6,13 +6,15 @@ from .config import Config
 from .extensions import csrf, db, limiter, login_manager, talisman
 from .logging_conf import log_event
 
+CSP_SELF = "'self'"
+
 CSP = {
-    "default-src": "'self'",
+    "default-src": CSP_SELF,
     "img-src": "'self' data:",
-    "style-src": "'self'",
-    "script-src": "'self'",
+    "style-src": CSP_SELF,
+    "script-src": CSP_SELF,
     "frame-ancestors": "'none'",
-    "form-action": "'self'",
+    "form-action": CSP_SELF,
 }
 
 
