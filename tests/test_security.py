@@ -22,7 +22,8 @@ def test_login_ok_and_session_cookie_flags(client):
 def test_generic_error_does_not_reveal_user(client):
     a = login(client, "p1@safemed.example.com", "Incorrecta123").get_data(as_text=True)
     b = login(client, "noexiste@safemed.example.com", "Incorrecta123").get_data(as_text=True)
-    assert "Credenciales inválidas." in a and "Credenciales inválidas." in b
+    assert "Credenciales inválidas." in a
+    assert "Credenciales inválidas." in b
 
 
 def test_rate_limit_blocks_sixth_attempt(client):
@@ -58,7 +59,8 @@ def test_patient_cannot_access_admin(client):
 
 def test_anonymous_redirected_to_login(client):
     resp = client.get("/citas/")
-    assert resp.status_code == 302 and "/login" in resp.headers["Location"]
+    assert resp.status_code == 302
+    assert "/login" in resp.headers["Location"]
 
 
 def test_post_without_csrf_is_rejected(client):
@@ -91,7 +93,8 @@ def test_security_headers_present(client):
 
 def test_errors_do_not_leak_details(client):
     body = client.get("/no-existe").get_data(as_text=True)
-    assert "Traceback" not in body and "Página no encontrada" in body
+    assert "Traceback" not in body
+    assert "Página no encontrada" in body
 
 
 def test_health(client):
@@ -103,7 +106,8 @@ def test_xss_is_escaped_in_notes(client):
     token = csrf_from(client.get("/medico/citas/1").get_data(as_text=True))
     client.post("/medico/citas/1", data={"content": "<script>alert(1)</script>", "csrf_token": token})
     body = client.get("/medico/citas/1").get_data(as_text=True)
-    assert "<script>alert(1)</script>" not in body and "&lt;script&gt;" in body
+    assert "<script>alert(1)</script>" not in body
+    assert "&lt;script&gt;" in body
 
 
 def test_session_cleared_on_login(client):
