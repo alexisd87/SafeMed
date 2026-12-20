@@ -2,7 +2,7 @@
 
 **Proyecto:** https://sonarcloud.io/project/overview?id=alexisd87_SafeMed
 
-**Quality Gate:** Sonar way, en verde. Captura: 
+**Quality Gate:** SonarCloud, en verde. Captura: 
 <img width="1908" height="925" alt="Captura de pantalla 2026-12-19 222245" src="https://github.com/user-attachments/assets/4c4d0de5-a88b-4e17-b89a-c57fb11824a3" />
 
 ## Configuración
