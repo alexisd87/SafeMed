@@ -7,6 +7,7 @@ from .extensions import csrf, db, limiter, login_manager, talisman
 from .logging_conf import log_event
 
 CSP_SELF = "'self'"
+ERROR_TEMPLATE = "errors/error.html"
 
 CSP = {
     "default-src": CSP_SELF,
@@ -77,23 +78,23 @@ def create_app(config_class=Config):
 def register_error_handlers(app):
     @app.errorhandler(400)
     def bad_request(e):
-        return render_template("errors/error.html", code=400, msg="Solicitud no válida."), 400
+        return render_template(ERROR_TEMPLATE, code=400, msg="Solicitud no válida."), 400
 
     @app.errorhandler(403)
     def forbidden(e):
-        return render_template("errors/error.html", code=403, msg="No tiene permiso para esta acción."), 403
+        return render_template(ERROR_TEMPLATE, code=403, msg="No tiene permiso para esta acción."), 403
 
     @app.errorhandler(404)
     def not_found(e):
-        return render_template("errors/error.html", code=404, msg="Página no encontrada."), 404
+        return rrender_template(ERROR_TEMPLATE, code=404, msg="Página no encontrada."), 404
 
     @app.errorhandler(429)
     def too_many(e):
         log_event("rate_limited", 30, ip=request.remote_addr, path=request.path)
-        return render_template("errors/error.html", code=429,
+        return render_template(ERROR_TEMPLATE, code=429,
                                msg="Demasiados intentos. Espere un minuto."), 429
 
     @app.errorhandler(500)
     def server_error(e):
         app.logger.exception("error_500")  # el detalle va al log, nunca al usuario
-        return render_template("errors/error.html", code=500, msg="Ocurrió un error interno."), 500
+        return render_template(ERROR_TEMPLATE, code=500, msg="Ocurrió un error interno."), 500
