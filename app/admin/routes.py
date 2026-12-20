@@ -8,6 +8,7 @@ from ..models import AuditLog, User
 from ..security import audit, hash_password, role_required
 from . import bp
 
+ADMIN_USERS = "admin.users"
 
 @bp.route("/usuarios")
 @login_required
@@ -36,7 +37,7 @@ def new_staff():
             log_event("role_assigned", user_id=current_user.id, target_id=user.id,
                       role=user.role, ip=request.remote_addr)
             flash("Usuario creado.", "info")
-            return redirect(url_for("admin.users"))
+            return redirect(url_for(ADMIN_USERS))
     return render_template("admin/new_staff.html", form=form)
 
 
@@ -50,12 +51,11 @@ def toggle_user(user_id):
     user = db.get_or_404(User, user_id)
     if user.id == current_user.id:
         flash("No puede desactivar su propia cuenta.", "error")
-        return redirect(url_for("admin.users"))
+        return redirect(url_for(ADMIN_USERS))
     user.is_active_account = not user.is_active_account
     audit("user_toggle", f"user:{user.id}:{'on' if user.is_active_account else 'off'}")
     db.session.commit()
-    return redirect(url_for("admin.users"))
-
+    return redirect(url_for(ADMIN_USERS))
 
 @bp.route("/auditoria")
 @login_required

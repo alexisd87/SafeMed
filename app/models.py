@@ -5,7 +5,7 @@ from flask_login import UserMixin
 from .extensions import db
 
 ROLES = ("patient", "doctor", "admin")
-
+USER_ID_FK = "user.id"
 
 def _now():
     return datetime.now(timezone.utc)
@@ -27,8 +27,8 @@ class User(UserMixin, db.Model):
 
 class Appointment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    patient_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
-    doctor_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    patient_id = db.Column(db.Integer, db.ForeignKey(USER_ID_FK), nullable=False, index=True)
+    doctor_id = db.Column(db.Integer, db.ForeignKey(USER_ID_FK), nullable=False, index=True)
     scheduled_for = db.Column(db.DateTime, nullable=False)
     reason = db.Column(db.String(200), nullable=False)
     status = db.Column(db.String(12), nullable=False, default="programada")
@@ -41,7 +41,7 @@ class Appointment(db.Model):
 class ClinicalNote(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     appointment_id = db.Column(db.Integer, db.ForeignKey("appointment.id"), nullable=False, index=True)
-    doctor_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    doctor_id = db.Column(db.Integer, db.ForeignKey(USER_ID_FK), nullable=False)
     content = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
     updated_at = db.Column(db.DateTime(timezone=True), default=_now, onupdate=_now)
@@ -52,7 +52,7 @@ class ClinicalNote(db.Model):
 class AuditLog(db.Model):
     """Bitácora de no repudio (amenaza R1): quién hizo qué y cuándo."""
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey("user.id"))
+    user_id = db.Column(db.Integer, db.ForeignKey(USER_ID_FK))
     action = db.Column(db.String(40), nullable=False)
     target = db.Column(db.String(60))
     ip = db.Column(db.String(45))

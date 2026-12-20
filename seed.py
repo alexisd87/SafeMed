@@ -13,12 +13,15 @@ from app.extensions import db
 from app.models import Appointment, User
 from app.security import hash_password
 
+MEDICO1_EMAIL = "medico1@safemed.example.com"
+PACIENTE2_EMAIL = "paciente2@safemed.example.com"
+
 USERS = [
     ("admin@safemed.example.com", "Ana Admin Ficticia", "admin", "SEED_ADMIN_PASSWORD"),
-    ("medico1@safemed.example.com", "Dr. Carlos Prueba", "doctor", "SEED_DOCTOR_PASSWORD"),
+    (MEDICO1_EMAIL, "Dr. Carlos Prueba", "doctor", "SEED_DOCTOR_PASSWORD"),
     ("medico2@safemed.example.com", "Dra. Elena Demo", "doctor", "SEED_DOCTOR_PASSWORD"),
     ("paciente1@safemed.example.com", "Luis Ficticio", "patient", "SEED_PATIENT_PASSWORD"),
-    ("paciente2@safemed.example.com", "María Ejemplo", "patient", "SEED_PATIENT_PASSWORD"),
+    (PACIENTE2_EMAIL, "María Ejemplo", "patient", "SEED_PATIENT_PASSWORD"),
 ]
 
 
@@ -45,12 +48,12 @@ def run():
         now = datetime.now().replace(minute=0, second=0, microsecond=0)
         db.session.add_all([
             Appointment(patient_id=created["paciente1@safemed.example.com"].id,
-                        doctor_id=created["medico1@safemed.example.com"].id,
+                        doctor_id=created[MEDICO1_EMAIL].id,
                         scheduled_for=now + timedelta(days=2, hours=1), reason="Control general"),
-            Appointment(patient_id=created["paciente2@safemed.example.com"].id,
-                        doctor_id=created["medico1@safemed.example.com"].id,
+            Appointment(patient_id=created[PACIENTE2_EMAIL].id,
+                        doctor_id=created[MEDICO1_EMAIL].id,
                         scheduled_for=now + timedelta(days=3, hours=2), reason="Dolor de cabeza"),
-            Appointment(patient_id=created["paciente2@safemed.example.com"].id,
+            Appointment(patient_id=created[PACIENTE2_EMAIL].id,
                         doctor_id=created["medico2@safemed.example.com"].id,
                         scheduled_for=now + timedelta(days=5), reason="Chequeo anual"),
         ])
