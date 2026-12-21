@@ -27,3 +27,13 @@ El mecanismo de rate limiting restringió las solicitudes excesivas de autentica
 - Incorporar pruebas automatizadas que verifiquen que los logs no exponen información sensible.
 
 - Definir un protocolo de respuesta a incidentes con responsables, tiempos de atención y procedimientos de recuperación.
+
+  ## Captura de Log
+
+  -Bloqueo de solicitudes excesivas
+
+<img width="1600" height="915" alt="WhatsApp Image 2026-12-20 at 22 48 24" src="https://github.com/user-attachments/assets/e2e57972-f425-4569-bda9-acade78a4098" />
+
+
+-login fallido
+<img width="1600" height="907" alt="WhatsApp Image 2026-12-20 at 221 48 24" src="https://github.com/user-attachments/assets/8f039355-e0b5-47b9-bda6-3c7337d4be81" />
