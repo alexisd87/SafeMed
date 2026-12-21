@@ -16,7 +16,7 @@
 | Configuración | Valor | Dónde |
 | --- | --- | --- |
 | Solo HTTPS | Render da TLS en onrender.com; la app redirige HTTP→HTTPS y envía HSTS de 1 año | Render + Talisman |
-| Modo debug | Apagado: gunicorn sin `--reload` y sin `FLASK_DEBUG` | Dockerfile |
+| Modo debug | Apagado: gunicorn sin `--reload` y sin `FLASK_DEBUG` en Render | Dockerfile /Render |
 | SECRET_KEY | 64 caracteres hexadecimales aleatorios | Variable de entorno de Render |
 | DATABASE_URL | URL interna de PostgreSQL de Render | Variable de entorno de Render |
 | FORCE_HTTPS | true | Variable de entorno de Render |
