@@ -16,7 +16,7 @@ SafeMed es una aplicación web diseñada para gestionar citas médicas y notas c
 | 1 | Autorización por objeto en cada consulta (filtro por propietario, 404 si no es suyo) | IDOR (I1, H5) | 3 pruebas automatizadas |
 | 2 | Argon2id + límite de 5 intentos/min + mensaje genérico + hash ficticio | Fuerza bruta y enumeración (S1, I4) | Incidente simulado: bloqueo en el 6.º intento |
 | 3 | Secretos solo en variables de entorno; la app no arranca sin SECRET_KEY; Gitleaks en el pipeline | Secretos publicados (I3, H1) | Gitleaks en verde |
-| 4 | Pipeline que no se puede saltar: Quality Gate, pip-audit, Trivy, ruleset, CODEOWNERS y aprobación en production | Código no revisado o vulnerable en producción (R2, E3) | Ejecución en verde con publicar aprobado |
+| 4 | Pipeline con controles de seguridad y aprobación previa al despliegue: Quality Gate, pip-audit, Trivy, ruleset, CODEOWNERS y aprobación en production | Código no revisado o vulnerable en producción (R2, E3) | Ejecución en verde con publicar aprobado |
 | 5 | Despliegue por digest de la imagen escaneada, contenedor sin root | Imagen alterada (T3) | Paso de despliegue del pipeline |
 
 ## 3. Riesgos que quedan abiertos
