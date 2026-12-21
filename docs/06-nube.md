@@ -16,13 +16,12 @@
 | Configuración | Valor | Dónde |
 | --- | --- | --- |
 | Solo HTTPS | Render da TLS en onrender.com; la app redirige HTTP→HTTPS y envía HSTS de 1 año | Render + Talisman |
-| Modo debug | Apagado: gunicorn sin `--reload` | Dockerfile |
-| Modo debug | sin `FLASK_DEBUG` en Render | Variable de entorno de Render |
+| Modo debug | Apagado: gunicorn sin `--reload`y sin `FLASK_DEBUG` en Render | Dockerfile /Render |
 | SECRET_KEY | 64 caracteres hexadecimales aleatorios | Variable de entorno de Render |
-| DATABASE_URL | URL interna de sqlite de Render | Variable de entorno de Render |
+| DATABASE_URL | sqlite:///safemed.db | app/config.py o Variable de entorno de Render |
 | FORCE_HTTPS | true | Variable de entorno de Render |
 | Token del deploy hook | Solo en el secreto RENDER_DEPLOY_HOOK de GitHub | GitHub Secrets |
-| Usuario del contenedor | appuser (uid 10001), no root | Dockerfile |
+| Usuario del contenedor | app (uid 10001), no root | Dockerfile |
 
 ## Matriz de responsabilidad compartida
 
