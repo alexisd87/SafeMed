@@ -39,9 +39,13 @@ SafeMed gestiona citas y notas clínicas de un centro médico ficticio con tres 
 
 ## 5. Aporte de cada integrante
 
-| Integrante | Rol en el proyecto | Aportes principales | PRs |
-| --- | --- | --- | --- |
-| [Integrante 1] | Autenticación y sesiones | Login, Argon2id, límite de intentos, USO_DE_IA.md | [enlaces] |
-| [Integrante 2] | Autorización y datos | Modelos, control por rol y objeto, pruebas IDOR, Check 2 | [enlaces] |
-| [Integrante 3] | DevSecOps | Dockerfile, pipeline, SonarQube, Render, Checks 4–6 | [enlaces] |
-| [Integrante 4] | Modelado y operación | Modelo de amenazas, monitoreo, incidente, informe y presentación | [enlaces] |
+| CHECKs | Nombre | Aporte de cada participante | 
+| --- | --- | --- | 
+| Check 1 | Propuesta y modelo de amenazas | Todos participamos | 
+| Check 2 | Análisis de vulnerabilidades  | Todos participamos | 
+| Check 3 | Desarrollo seguro (con apoyo de IA) | Anibal, Maria, y Kathyusca |
+| Check 4 | Análisis estático (SAST) | Alexis |
+| Check 5 | Pipeline CI/CD seguro | Maria y Kathyusca|
+| Check 6 | Despliegue seguro en la nube | Maria y Kathyusca |
+| Check 7 |  Monitoreo y respuesta a incidentes | Maria y Kathyusca|
+| Check 8 | Informe final y defensa | Maria y Kathyusca |
