@@ -7,7 +7,7 @@
 
 ## 1. Resumen de la aplicación
 
-SafeMed gestiona citas y notas clínicas de un centro médico ficticio con tres roles: paciente, médico y administrador. Está construida desde cero en Python 3.12 y Flask, con PostgreSQL, y se entrega con un pipeline DevSecOps que prueba, analiza, escanea y despliega en Render solo la imagen aprobada. Todo dato es ficticio.
+SafeMed es una aplicación web diseñada para gestionar citas médicas y notas clínicas de un centro médico ficticio. Cuenta con tres roles de usuario: paciente, médico y administrador. Está desarrollada en Python 3.12 y Flask, utilizando SQLite como base de datos. Incorpora controles de autenticación, autorización y protección de la información, además de un pipeline DevSecOps que automatiza las pruebas, el análisis de seguridad, el escaneo de vulnerabilidades y el despliegue en Render. Todos los datos utilizados son ficticios.
 
 ## 2. Decisiones de seguridad más importantes
 
