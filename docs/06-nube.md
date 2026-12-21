@@ -32,7 +32,7 @@
 | Red | Red del proveedor, aislamiento entre clientes, protección básica contra DDoS | Exponer solo el puerto de la app; ningún servicio extra |
 | Sistema operativo del host | Parches del host y del entorno de ejecución de contenedores | — |
 | TLS | Certificado y terminación HTTPS en onrender.com | Forzar HTTPS, HSTS, cookies Secure |
-| Imagen del contenedor | Ejecutarla de forma aislada | Imagen base slim actualizada, usuario sin root, escaneo Trivy, SBOM, despliegue por etiqueta SHA del commit |
+| Imagen del contenedor | Ejecutarla de forma aislada | Imagen base slim actualizada, usuario sin root, escaneo Trivy, SBOM, despliegue por digest |
 | Código de la aplicación | — | Controles OWASP, pruebas, SonarQube, revisión por PR |
 | Datos | Infraestructura de almacenamiento temporal | Gestion de Sqlite, control de acceso por rol y objeto, respaldo y protección de los datos |
 | Identidades | Autenticación al panel de Render | 2FA en GitHub y Render, mínimo privilegio, roles de la app y contraseñas Argon2id |
