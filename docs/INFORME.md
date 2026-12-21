@@ -2,7 +2,7 @@
 
 **Asignatura:** Aplicaciones Seguras (postgrado) — Universidad Tecnológica de Panamá
 **Facilitador:** Prof. Juan Antonio Zamora Arosemena
-**Equipo:** [Safemed] — [Kathysca Guerra], [María Fernanda Díaz], [Anibal González], [Alexis Pérez]
+**Equipo:** [Safemed] — [Kathyusca Guerra], [María Fernanda Díaz], [Anibal González], [Alexis Pérez]
 **Repositorio:** https://github.com/alexisd87/SafeMed — **URL:** https://safemed-v7wl.onrender.com/
 
 ## 1. Resumen de la aplicación
