@@ -2,8 +2,8 @@
 
 **Asignatura:** Aplicaciones Seguras (postgrado) — Universidad Tecnológica de Panamá
 **Facilitador:** Prof. Juan Antonio Zamora Arosemena
-**Equipo:** [Grupo] — [Integrante 1], [Integrante 2], [Integrante 3], [Integrante 4]
-**Repositorio:** https://github.com/alexisd87/SafeMed — **URL:** https://<su-servicio>.onrender.com
+**Equipo:** [Safemed] — [Kathysca Guerra], [María Fernanda Díaz], [Anibal González], [Alexis Pérez]
+**Repositorio:** https://github.com/alexisd87/SafeMed — **URL:** https://safemed-v7wl.onrender.com/
 
 ## 1. Resumen de la aplicación
 
@@ -23,12 +23,12 @@ SafeMed es una aplicación web diseñada para gestionar citas médicas y notas c
 
 | Riesgo | Por qué sigue abierto | Cómo se atendería |
 | --- | --- | --- |
-| Sin segundo factor de autenticación | Fuera del alcance de una semana | TOTP obligatorio para médicos y administradores |
+| Sin segundo factor de autenticación | No se incluyó en el alcance inicial del proyecto | Implementar TOTP para médicos y administradores |
 | Limitador de intentos en memoria | Se reinicia con cada despliegue y no se comparte entre instancias | Redis gestionado como almacén de Flask-Limiter |
 | Bloqueo solo por IP | Un ataque distribuido desde muchas IP no se frena | Bloqueo progresivo por cuenta |
-| Sin respaldos verificados de la BD | Plan gratuito de Render | Plan con respaldos y prueba de restauración |
-| Retención corta de logs | Plan gratuito | Drain de logs a un SIEM con alertas por umbral |
-| Notas clínicas sin cifrado a nivel de campo | La BD gestionada cifra en reposo, pero un acceso a la BD las ve | Cifrado de campo con clave en un gestor de secretos |
+| Sin respaldos verificados de la BD | SQLite se encuentra en almacenamiento temporal de Render | Implementar almacenamiento persistente, respaldos y pruebas de restauración |
+| Retención corta de logs | No se cuenta con una estrategia de conservación de registros a largo plazo | Centralizar los logs en un SIEM y configurar alertas |
+| Notas clínicas sin cifrado a nivel de campo | El contenido se almacena directamente sin cifrado a nivel de aplicación | Cifrado de campos con claves administradas mediante un gestor de secretos |
 
 ## 4. Lecciones aprendidas del uso de IA
 
