@@ -2,7 +2,7 @@
 
 **Asignatura:** Aplicaciones Seguras (postgrado) — Universidad Tecnológica de Panamá
 **Facilitador:** Prof. Juan Antonio Zamora Arosemena
-**Equipo:** [Safemed] — [Kathyusca Guerra], [María Fernanda Díaz], [Anibal González], [Alexis Pérez]
+**Equipo:**  Safemed — Kathyusca Guerra, María Fernanda Díaz, Anibal González, Alexis Pérez
 **Repositorio:** https://github.com/alexisd87/SafeMed — **URL:** https://safemed-v7wl.onrender.com/
 
 ## 1. Resumen de la aplicación
@@ -13,7 +13,7 @@ SafeMed es una aplicación web diseñada para gestionar citas médicas y notas c
 
 | # | Decisión | Amenaza que mitiga | Evidencia |
 | --- | --- | --- | --- |
-| 1 | Autorización por objeto en cada consulta (filtro por propietario, 404 si no es suyo) | IDOR (I1, H5) | 3 pruebas automatizadas |
+| 1 | Autorización por objeto en cada consulta | IDOR (I1, H5) | 3 pruebas automatizadas |
 | 2 | Argon2id + límite de 5 intentos/min + mensaje genérico + hash ficticio | Fuerza bruta y enumeración (S1, I4) | Incidente simulado: bloqueo en el 6.º intento |
 | 3 | Secretos solo en variables de entorno; la app no arranca sin SECRET_KEY; Gitleaks en el pipeline | Secretos publicados (I3, H1) | Gitleaks en verde |
 | 4 | Pipeline con controles de seguridad y aprobación previa al despliegue: Quality Gate, pip-audit, Trivy, ruleset, CODEOWNERS y aprobación en production | Código no revisado o vulnerable en producción (R2, E3) | Ejecución en verde con publicar aprobado |
