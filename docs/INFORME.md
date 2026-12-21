@@ -1,0 +1,47 @@
+# Informe final — SafeMed
+
+**Asignatura:** Aplicaciones Seguras (postgrado) — Universidad Tecnológica de Panamá
+**Facilitador:** Prof. Juan Antonio Zamora Arosemena
+**Equipo:** [Grupo] — [Integrante 1], [Integrante 2], [Integrante 3], [Integrante 4]
+**Repositorio:** https://github.com/alexisd87/SafeMed — **URL:** https://<su-servicio>.onrender.com
+
+## 1. Resumen de la aplicación
+
+SafeMed gestiona citas y notas clínicas de un centro médico ficticio con tres roles: paciente, médico y administrador. Está construida desde cero en Python 3.12 y Flask, con PostgreSQL, y se entrega con un pipeline DevSecOps que prueba, analiza, escanea y despliega en Render solo la imagen aprobada. Todo dato es ficticio.
+
+## 2. Decisiones de seguridad más importantes
+
+| # | Decisión | Amenaza que mitiga | Evidencia |
+| --- | --- | --- | --- |
+| 1 | Autorización por objeto en cada consulta (filtro por propietario, 404 si no es suyo) | IDOR (I1, H5) | 3 pruebas automatizadas |
+| 2 | Argon2id + límite de 5 intentos/min + mensaje genérico + hash ficticio | Fuerza bruta y enumeración (S1, I4) | Incidente simulado: bloqueo en el 6.º intento |
+| 3 | Secretos solo en variables de entorno; la app no arranca sin SECRET_KEY; Gitleaks en el pipeline | Secretos publicados (I3, H1) | Gitleaks en verde |
+| 4 | Pipeline que no se puede saltar: Quality Gate, pip-audit, Trivy, ruleset, CODEOWNERS y aprobación en production | Código no revisado o vulnerable en producción (R2, E3) | Ejecución en verde con publicar aprobado |
+| 5 | Despliegue por digest de la imagen escaneada, contenedor sin root | Imagen alterada (T3) | Paso de despliegue del pipeline |
+
+## 3. Riesgos que quedan abiertos
+
+| Riesgo | Por qué sigue abierto | Cómo se atendería |
+| --- | --- | --- |
+| Sin segundo factor de autenticación | Fuera del alcance de una semana | TOTP obligatorio para médicos y administradores |
+| Limitador de intentos en memoria | Se reinicia con cada despliegue y no se comparte entre instancias | Redis gestionado como almacén de Flask-Limiter |
+| Bloqueo solo por IP | Un ataque distribuido desde muchas IP no se frena | Bloqueo progresivo por cuenta |
+| Sin respaldos verificados de la BD | Plan gratuito de Render | Plan con respaldos y prueba de restauración |
+| Retención corta de logs | Plan gratuito | Drain de logs a un SIEM con alertas por umbral |
+| Notas clínicas sin cifrado a nivel de campo | La BD gestionada cifra en reposo, pero un acceso a la BD las ve | Cifrado de campo con clave en un gestor de secretos |
+
+## 4. Lecciones aprendidas del uso de IA
+
+- La IA aceleró el esqueleto, las pruebas y el pipeline, pero **todos** sus errores fueron de configuración y de contexto: dominios de correo inválidos para el validador, un paquete faltante, un limitador que no funcionaba con varios workers y SHAs de etiquetas en vez de commits.
+- Pedir la seguridad de forma explícita en el prompt funcionó mejor que pedirla después.
+- Las pruebas automatizadas fueron la forma más rápida de verificar que lo generado hacía lo que decía.
+- Ningún paquete se instaló sin verificarlo en PyPI, y nunca se pegaron secretos en el chat.
+
+## 5. Aporte de cada integrante
+
+| Integrante | Rol en el proyecto | Aportes principales | PRs |
+| --- | --- | --- | --- |
+| [Integrante 1] | Autenticación y sesiones | Login, Argon2id, límite de intentos, USO_DE_IA.md | [enlaces] |
+| [Integrante 2] | Autorización y datos | Modelos, control por rol y objeto, pruebas IDOR, Check 2 | [enlaces] |
+| [Integrante 3] | DevSecOps | Dockerfile, pipeline, SonarQube, Render, Checks 4–6 | [enlaces] |
+| [Integrante 4] | Modelado y operación | Modelo de amenazas, monitoreo, incidente, informe y presentación | [enlaces] |
