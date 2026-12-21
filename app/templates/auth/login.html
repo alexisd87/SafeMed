@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% from "_field.html" import field %}
 {% block content %}
 <h1>Iniciar sesión</h1>
+<p>FELIZ NAVIDAD - ¡Bienvenidos a SafeMed! Tu salud es nuestra prioridad.</p>
 <form method="post" novalidate>
   {{ form.hidden_tag() }}
   {{ field(form.email, autocomplete="username") }}
