@@ -1,8 +1,8 @@
 # Check 6 — Despliegue seguro en la nube (Render)
 
-**URL pública:** https://<su-servicio>.onrender.com
+**URL pública:** (https://safemed-v7wl.onrender.com)
 
-**Ejecución del pipeline que desplegó:** [enlace a la ejecución de Actions con el job publicar aprobado]
+**Ejecución del pipeline que desplegó:** (https://github.com/alexisd87/SafeMed/actions/runs/50703439599)
 
 ## Cómo se despliega
 
