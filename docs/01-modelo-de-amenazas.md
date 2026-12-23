@@ -57,7 +57,8 @@ SafeMed está dirigido a tres tipos de usuarios, diferenciados según sus funcio
 **Arquitectura:** Python 3.12 + Flask 3, Flask-SQLAlchemy (ORM) sobre PostgreSQL en Render, Flask-Login (sesión), Flask-WTF (CSRF y validación), Flask-Limiter (límite de intentos), Flask-Talisman (HTTPS y cabeceras), gunicorn en un contenedor sin root publicado en GHCR y desplegado en Render por el pipeline de GitHub Actions.
 
 ## Diagrama de Flujo de Datos DFD
-<img width="2134" height="850" alt="diagrama-elementos" src="https://github.com/user-attachments/assets/533c57f1-4dc9-4634-85cc-973afd652464" />
+
+<img width="1600" height="737" alt="DFD - SafeMed" src="https://github.com/user-attachments/assets/dfd13336-72ad-4a04-b67a-cc9c7d29a017" />
 
 ## Matriz STRIDE
 
